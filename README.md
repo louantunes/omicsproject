@@ -17,18 +17,12 @@ Preprocessing and sample-selection workflow for an intermittent fasting (IF) tra
 ├── filterdata.R
 ├── data/
 │   └── raw_data/              # Untouched source files
-└── filtered_data/
-    ├── filtered_gene_counts   # Subsetted gene expression matrix
-    └── filtered_metadata      # Subsetted sample metadata (after column cleanup)
+|   └── filtered_data/
+        └── filtered_gene_counts   # Subsetted gene expression matrix
+        ├── filtered_metadata      # Subsetted sample metadata (after column cleanup)
 ```
 
-### Usage
 
-Run the filtering script from the project root in RStudio or via CLI:
-
-```bash
-Rscript filterdata.R
-```
 
 ### Outputs
 
