@@ -5,7 +5,6 @@ author:
     affiliations:
       - name: Omics Approaches 2026/27
 #bibliography: references.bib
-csl: apa.csl
 format:
   pdf:
     documentclass: article
