@@ -1,14 +1,15 @@
-# Intermittent Fasting Cohort — Data Filtering
+# Gene expression study - Effects of an intermittent fasting diet on individuals with metabolic syndrome
 
-Preprocessing and sample-selection workflow for an intermittent fasting (IF) transcriptomic dataset. Starting from a multi-diet cohort, this step isolates samples from individuals whose **first assigned diet** was intermittent fasting and exports the corresponding count matrix and sample metadata.
+## Intermittent Fasting - Data Filtering
 
-## Cohort & Filtering Criteria
+Preprocessing and sample-selection workflow for an intermittent fasting (IF) transcriptomic dataset. Starting from a multi-diet dataset, this step isolates samples from individuals whose **first assigned diet** was intermittent fasting and exports the corresponding count matrix and sample metadata.
 
-* **Source diets:** 2 dietary arms (including **intermittent fasting** as the target arm).
+### Filtering Criteria
+
 * **Inclusion rule:** Retain only samples from individuals who completed **intermittent fasting first** (avoiding carryover/order effects from prior dietary arms).
 * **Filtering script:** `filterdata.R`
 
-## Repository Structure
+### Repository Structure
 
 ```text
 .
@@ -21,7 +22,7 @@ Preprocessing and sample-selection workflow for an intermittent fasting (IF) tra
     └── filtered_metadata      # Subsetted sample metadata (after column cleanup)
 ```
 
-## Usage
+### Usage
 
 Run the filtering script from the project root in RStudio or via CLI:
 
@@ -29,14 +30,14 @@ Run the filtering script from the project root in RStudio or via CLI:
 Rscript filterdata.R
 ```
 
-## Outputs
+### Outputs
 
 | File | Location | Description |
 | :--- | :--- | :--- |
 | `filtered_gene_counts` | `filtered_data/` | Gene counts restricted to the `Gene` column and selected IF-first samples |
 | `filtered_metadata` | `filtered_data/` | Sample metadata filtered to the selected cohort with unwanted columns removed |
 
-## Notes
+### Notes
 
 * Keep `data/raw_data/` immutable as the single source of truth.
 * Confirm sample ID alignment between `filtered_metadata` and `filtered_gene_counts` before running downstream differential expression or normalization.
