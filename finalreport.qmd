@@ -1,0 +1,26 @@
+---
+title: "Gene expression study - Effects of an intermittent fasting diet on individuals with metabolic syndrome"
+author:
+  - name: Alisa Beilina and Lourenço Maximino
+    affiliations:
+      - name: Omics Approaches 2026/27
+#bibliography: references.bib
+csl: apa.csl
+format:
+  pdf:
+    documentclass: article
+  docx: default
+  html:
+    toc: true
+execute:
+  freeze: auto
+  echo: false
+  warning: false
+---
+
+
+
+
+
+
+
