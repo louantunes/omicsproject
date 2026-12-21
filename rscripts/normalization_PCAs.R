@@ -287,3 +287,4 @@ print(pca_phase)
 # PCA by batch
 pca_batch <- plot_pca_panel("batch", connect = TRUE)
 print(pca_batch)
+
