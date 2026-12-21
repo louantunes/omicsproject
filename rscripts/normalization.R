@@ -203,3 +203,116 @@ ggplot(pca_data, aes(
     shape = "Phase"
   ) +
   theme_minimal()
+
+
+
+
+#============================================
+#abundance
+#============================================
+
+
+group <- factor(meta$phase, levels = c("pre", "post"))
+patient <- factor(meta$patient)
+
+design <- model.matrix(~ patient + group)
+
+# Fit paired model
+y <- estimateDisp(ynormalized, design)
+
+fit <- glmQLFit(y, design, robust = TRUE)
+
+qlf <- glmQLFTest(fit, coef = "grouppost")
+
+
+# Extract all results
+results <- topTags(qlf, n = Inf)$table
+
+results$Gene <- rownames(results)
+
+
+# Top 20 genes by absolute logFC
+top_genes_logFC <- results[
+  order(abs(results$logFC), decreasing = TRUE),
+]
+
+# Top 20 genes by lowest FDR
+top_genes_FDR <- results[
+  order(results$FDR),
+]
+
+
+# Significantly differentially expressed genes
+significant_genes <- results[
+  results$FDR < 0.05,
+]
+
+results_ordered <- results[
+  order(results$PValue, -abs(results$logFC)),
+]
+
+
+# Display results
+head(top_genes_logFC, 20)
+
+head(top_genes_FDR, 20)
+
+significant_genes
+
+results_ordered <- head(results_ordered, 20)
+
+write.csv(
+  head(results_ordered, 20),
+  "results/results_ordered.csv",
+  row.names = FALSE
+)
+
+#comparing results with limma
+
+limma_results <- read.csv("results/limma_top20_genes.csv")
+
+colnames(limma_results) <- c(
+  "Gene",
+  "logFC",
+  "AveExpr",
+  "t",
+  "PValue",
+  "adj.P.Val",
+  "B"
+)
+
+common_genes <- merge(
+  results_ordered,
+  limma_results,
+  by = "Gene",
+  suffixes = c("_edgeR", "_limma")
+)
+
+
+
+
+
+
+#volcano plot
+
+ggplot(results, aes(
+  x = logFC,
+  y = -log10(FDR)
+)) +
+  geom_point(alpha = 0.6) +
+  geom_hline(
+    yintercept = -log10(0.05),
+    linetype = "dashed",
+    color = "red"
+  ) +
+  geom_vline(
+    xintercept = c(-1, 1),
+    linetype = "dashed",
+    color = "blue"
+  ) +
+  labs(
+    title = "Volcano Plot",
+    x = "Log2 Fold Change",
+    y = "-Log10 FDR"
+  ) +
+  theme_minimal()
