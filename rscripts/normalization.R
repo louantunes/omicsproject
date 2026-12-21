@@ -208,7 +208,7 @@ ggplot(pca_data, aes(
 
 
 #============================================
-#abundance
+#edgeR DEG's
 #============================================
 
 
@@ -288,7 +288,11 @@ common_genes <- merge(
   suffixes = c("_edgeR", "_limma")
 )
 
-
+write.csv(
+  common_genes,
+  "results/common_genes.csv",
+  row.names = FALSE
+)
 
 
 
