@@ -1,5 +1,4 @@
 #set the working directory
-#setwd("~/Documents/MBBC/AOm/project") 
 
 
 # Check if BiocManager is installed
