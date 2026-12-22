@@ -77,3 +77,7 @@ View(top20)
 # Save only the top 20 ordered genes
 write.csv(top20, "results/limma_top20_genes.csv")
 
+#save all genes
+write.csv(results, "results/limma_all_genes.csv")
+
+colnames(results)

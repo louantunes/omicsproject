@@ -295,7 +295,9 @@ write.csv(
 )
 
 
-
+#save all genes (for volacno plot)
+write.csv(results, "results/edgeR_all_genes.csv",
+          row.names = FALSE)
 
 #volcano plot
 
